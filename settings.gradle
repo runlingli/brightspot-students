@@ -1,0 +1,51 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal() {
+            content {
+                excludeGroupByRegex 'com\\.brightspot($|\\..+)'
+                excludeGroupByRegex 'com\\.psddev($|\\..+)'
+            }
+        }
+        maven {
+            url 'https://artifactory.psdops.com/public'
+        }
+    }
+}
+
+plugins {
+    id 'com.brightspot.gradle' version '3.2.1'
+}
+
+dependencyResolutionManagement {
+    versionCatalogs {
+        brightspotLibs {
+            library('brightspot', 'com.psddev:brightspot-bom:4.8.1')
+            library('brightspotDependencies', 'com.psddev:brightspot-dependencies:4.8.1')
+        }
+    }
+}
+
+brightspot {
+    projectGroup = 'com.example'
+
+    versions {
+        java = 11
+    }
+
+    dependencySubstitutions = [
+        'org.apache.solr:solr-solrj': 'org.apache.solr:solr-solrj:9.3.0',
+    ]
+
+    classEnhancers = [
+        'com.psddev.dari.db.LazyLoadEnhancer',
+        'com.psddev.dari.db.QueryCommentEnhancer',
+        'com.psddev.dari.util.JavadocEnhancer',
+    ]
+}
+
+include(':core')
+include(':web')
+
+gradle.allprojects {
+    tasks.withType(Checkstyle) { it.enabled = false }
+}
