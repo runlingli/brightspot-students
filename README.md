@@ -1,6 +1,6 @@
 # Brightspot Quick Start
 
-Project template to get a barebones instance of Brightspot up and running on a local machine.
+Project template to get a bare-bones instance of Brightspot up and running on a local machine.
 
 ## Prerequisites
 
@@ -37,7 +37,7 @@ docker compose up -d
 Start-Process http://localhost/cms
 ```
 
-> **💡️ Note:** It will take view seconds before the CMS is available. Just refresh the page until you see the login screen.
+> **💡️ Note:** It will take a few seconds before the CMS is available. Just refresh the page until you see the login screen.
 
 ## Logs
 
