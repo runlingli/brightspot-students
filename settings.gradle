@@ -32,8 +32,9 @@ brightspot {
         java = 11
     }
 
-    dependencySubstitutions = [
-        'org.apache.solr:solr-solrj': 'org.apache.solr:solr-solrj:9.3.0',
+    dependencyConstraints = [
+        'org.apache.solr:solr-solrj': '9.3.0',
+        'net.java.dev.jna:jna': '5.12.1',
     ]
 
     classEnhancers = [
