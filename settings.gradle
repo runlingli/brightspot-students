@@ -19,8 +19,8 @@ plugins {
 dependencyResolutionManagement {
     versionCatalogs {
         brightspotLibs {
-            library('brightspot', 'com.psddev:brightspot-bom:4.8.1')
-            library('brightspotDependencies', 'com.psddev:brightspot-dependencies:4.8.1')
+            library('brightspot', 'com.psddev:brightspot-bom:4.8.6')
+            library('brightspotDependencies', 'com.psddev:brightspot-dependencies:4.8.6')
         }
     }
 }
