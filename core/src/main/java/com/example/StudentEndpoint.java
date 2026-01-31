@@ -3,6 +3,8 @@ package com.example;
 import java.util.Set;
 
 import com.psddev.dari.db.Singleton;
+import com.psddev.graphql.GraphQLApiAccessOption;
+import com.psddev.graphql.GraphQLApiAccessOptionImplicit;
 import com.psddev.graphql.GraphQLCorsConfiguration;
 import com.psddev.graphql.gca.GCAEndpoint;
 import com.psddev.graphql.gca.GCASchemaSettings;
@@ -28,10 +30,13 @@ public class StudentEndpoint extends GCAEndpoint implements Singleton {
     }
 
     @Override
+    protected GraphQLApiAccessOption getApiAccessOption() {
+        return new GraphQLApiAccessOptionImplicit();
+    }
+
+    @Override
     protected void updateCorsConfiguration(GraphQLCorsConfiguration corsConfiguration) {
         super.updateCorsConfiguration(corsConfiguration);
         corsConfiguration.addAllowedOrigin("*");
-        corsConfiguration.addAllowedHeader("X-Client-Id");
-        corsConfiguration.addAllowedHeader("X-Client-ApiKey");
     }
 }
